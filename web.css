@@ -1,0 +1,74 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  padding: 20px;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+form input[type="text"] {
+  flex: 1;
+  padding: 10px;
+}
+
+form input[type="datetime-local"] {
+  padding: 10px;
+}
+
+form button {
+  padding: 10px 20px;
+}
+
+.task {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.task:last-child {
+  border-bottom: none;
+}
+
+.task .left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task .left .title {
+  font-size: 1rem;
+}
+
+.task .left .datetime {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.task.completed .title {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.task button {
+  margin-left: 5px;
+}

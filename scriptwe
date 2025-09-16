@@ -1,0 +1,129 @@
+// Get elements
+const form = document.getElementById('task-form');
+const titleInput = document.getElementById('task-title');
+const datetimeInput = document.getElementById('task-datetime');
+const tasksListDiv = document.getElementById('tasks-list');
+
+// Array to store tasks
+let tasks = [];
+
+// Event listener for adding new task
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+  const title = titleInput.value.trim();
+  const datetime = datetimeInput.value; // can be empty
+
+  if (!title) {
+    alert('Please enter a task title');
+    return;
+  }
+
+  const task = {
+    id: Date.now(),  // unique id
+    title: title,
+    datetime: datetime,  
+    completed: false
+  };
+
+  tasks.push(task);
+  renderTasks();
+
+  // reset inputs
+  titleInput.value = '';
+  datetimeInput.value = '';
+});
+
+// Function to render tasks on page
+function renderTasks() {
+  // Clear existing
+  tasksListDiv.innerHTML = '';
+
+  tasks.forEach(task => {
+    const taskDiv = document.createElement('div');
+    taskDiv.classList.add('task');
+    if (task.completed) {
+      taskDiv.classList.add('completed');
+    }
+
+    // Left side (checkbox, title, datetime)
+    const leftDiv = document.createElement('div');
+    leftDiv.classList.add('left');
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = task.completed;
+    checkbox.addEventListener('change', () => {
+      task.completed = checkbox.checked;
+      renderTasks();
+    });
+
+    const titleSpan = document.createElement('span');
+    titleSpan.classList.add('title');
+    titleSpan.textContent = task.title;
+
+    const datetimeSpan = document.createElement('span');
+    datetimeSpan.classList.add('datetime');
+    if (task.datetime) {
+      // format the datetime in a human‑friendly way
+      const dt = new Date(task.datetime);
+      datetimeSpan.textContent = ' (Due: ' + dt.toLocaleString() + ')';
+    }
+
+    leftDiv.appendChild(checkbox);
+    leftDiv.appendChild(titleSpan);
+    leftDiv.appendChild(datetimeSpan);
+
+    // Right side (edit, delete)
+    const rightDiv = document.createElement('div');
+    
+    const editBtn = document.createElement('button');
+    editBtn.textContent = 'Edit';
+    editBtn.addEventListener('click', () => {
+      const newTitle = prompt('Edit task title', task.title);
+      if (newTitle !== null) {
+        task.title = newTitle.trim() || task.title;
+      }
+      const newDatetime = prompt('Edit date & time (YYYY‑MM‑DDThh:mm)', task.datetime);
+      if (newDatetime !== null) {
+        task.datetime = newDatetime;
+      }
+      renderTasks();
+    });
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = 'Delete';
+    deleteBtn.addEventListener('click', () => {
+      tasks = tasks.filter(t => t.id !== task.id);
+      renderTasks();
+    });
+
+    rightDiv.appendChild(editBtn);
+    rightDiv.appendChild(deleteBtn);
+
+    // Combine
+    taskDiv.appendChild(leftDiv);
+    taskDiv.appendChild(rightDiv);
+
+    tasksListDiv.appendChild(taskDiv);
+  });
+}
+
+// (Optional) if you want tasks to persist after reload, you can use localStorage:
+// load from localStorage on page load
+window.onload = () => {
+  const saved = localStorage.getItem('tasks');
+  if (saved) {
+    tasks = JSON.parse(saved);
+    renderTasks();
+  }
+}
+
+// save to localStorage whenever tasks change
+function saveTasks() {
+  localStorage.setItem('tasks', JSON.stringify(tasks));
+}
+
+// Modify renderTasks to call saveTasks at end
+// i.e. at end of renderTasks function, add:
+  // saveTasks();
+
